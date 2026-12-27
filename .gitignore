@@ -1,0 +1,12 @@
+__pycache__/
+*.egg-info/
+*.py[cod]
+*.bin
+*.pth
+*.safetensors
+*.mp4
+.venv/
+wandb/
+checkpoints/
+data/
+outputs/

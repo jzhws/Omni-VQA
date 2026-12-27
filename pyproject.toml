@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "omni-vqa"
+version = "0.1.0"
+requires-python = ">=3.10,<3.12"
+readme = "README.md"
+dependencies = [
+    "torch==2.1.2", "torchvision==0.16.2", "transformers==4.44.0",
+    "accelerate==0.29.3", "numpy==1.26.4", "decord==0.6.0",
+    "pytorchvideo==0.1.5", "einops", "Pillow", "requests", "av<14"
+]
+
+[project.optional-dependencies]
+train = ["deepspeed==0.12.2", "pydantic<2", "PyYAML", "scipy"]
+
+[tool.setuptools.packages.find]
+include = ["llava*"]
