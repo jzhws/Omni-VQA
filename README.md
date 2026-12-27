@@ -1,6 +1,6 @@
 # Omni-VQA · AAAI 2026 Oral
 
-**[Scaling-up Perceptual Video Quality Assessment](https://arxiv.org/abs/2505.22543)**
+**[Scaling-up Perceptual Video Quality Assessment](https://doi.org/10.1609/aaai.v40i27.39386)**
 
 Omni-VQA combines SigLIP key frames with SlowFast motion features in a Qwen2-based video language model. Use the Rater for a numerical quality estimate and the Chatter for natural-language feedback.
 
@@ -95,14 +95,17 @@ The paths above are examples. Each directory must include the model configuratio
 ## Citation
 
 ```bibtex
-@article{jia2025scaling,
+@article{jia2026scaling,
   title={Scaling-up Perceptual Video Quality Assessment},
-  author={Jia, Ziheng and Zhang, Zicheng and Zhang, Zeyu and Liang, Yingji and
-          Zhu, Xiaorong and Li, Chunyi and Han, Jinliang and Wu, Haoning and
-          Wang, Bin and Zhang, Haoran and Zhu, Guanyu and Zhao, Qiyong and
-          Liu, Xiaohong and Zhai, Guangtao and Min, Xiongkuo},
-  journal={arXiv preprint arXiv:2505.22543},
-  year={2025}
+  author={Jia, Ziheng and Zhang, Zicheng and Zhu, Xiaorong and Li, Chunyi and
+          Han, Jinliang and Liu, Xiaohong and Zhai, Guangtao and Min, Xiongkuo},
+  journal={Proceedings of the AAAI Conference on Artificial Intelligence},
+  volume={40},
+  number={27},
+  pages={22292--22300},
+  year={2026},
+  doi={10.1609/aaai.v40i27.39386},
+  url={https://ojs.aaai.org/index.php/AAAI/article/view/39386}
 }
 ```
 
