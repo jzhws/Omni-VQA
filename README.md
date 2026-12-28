@@ -8,7 +8,7 @@ Omni-VQA combines SigLIP key frames with SlowFast motion features in a Qwen2-bas
 
 ## Release news
 
-The repository includes scoring, question answering, multiple-choice evaluation and supervised fine-tuning. The [Chatter 7B checkpoint](#model-zoo) is available on Hugging Face. Training data is pending verification.
+The repository includes scoring, question answering, multiple-choice evaluation and supervised fine-tuning. Both [7B checkpoints](#model-zoo) are available on Hugging Face. Training data is pending verification.
 
 ## Quick start
 
@@ -30,7 +30,7 @@ Start with a short MP4 clip. The loader decodes the entire clip, samples approxi
 ## Rater
 
 ```bash
-python -m llava.eval.infer --model checkpoints/rater --video clip.mp4 --score
+python -m llava.eval.infer --model JZHWS/llava-ov-chat-qwen2-omnivqa_rater --video clip.mp4 --score
 ```
 
 The final JSON line contains the five label probabilities and a score in [0, 1]. The score is the probability-weighted average of high (1), good (0.75), fair (0.5), poor (0.25) and low (0). Higher is better. This normalized estimate has no calibration to a particular subjective MOS scale.
@@ -87,7 +87,7 @@ See [Sections 3 and 4 of the paper](https://arxiv.org/html/2505.22543v1) for the
 
 | Checkpoint | Hugging Face | Task |
 | --- | --- | --- |
-| Omni-VQA Rater 7B | Upload pending | Quality scoring |
+| Omni-VQA Rater 7B | [JZHWS/llava-ov-chat-qwen2-omnivqa_rater](https://huggingface.co/JZHWS/llava-ov-chat-qwen2-omnivqa_rater) | Quality scoring |
 | Omni-VQA Chatter 7B | [JZHWS/llava-ov-chat-qwen2-omnivqa_chatter](https://huggingface.co/JZHWS/llava-ov-chat-qwen2-omnivqa_chatter) | Quality question answering |
 
 Pass a repository ID or a local checkpoint directory to `--model`. On first use, the loader downloads four BF16 safetensors shards and the tokenizer. Allow at least 16 GiB of disk space per model. Each checkpoint includes the vision tower, SlowFast and both projectors.
