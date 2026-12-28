@@ -8,7 +8,7 @@ Omni-VQA combines SigLIP key frames with SlowFast motion features in a Qwen2-bas
 
 ## Release news
 
-The repository includes scoring, question answering, multiple-choice evaluation and supervised fine-tuning. Model weights and training data are separate from this code release.
+The repository includes scoring, question answering, multiple-choice evaluation and supervised fine-tuning. The [Chatter 7B checkpoint](#model-zoo) is available on Hugging Face. Training data is pending verification.
 
 ## Quick start
 
@@ -38,25 +38,25 @@ The final JSON line contains the five label probabilities and a score in [0, 1].
 ## Chatter
 
 ```bash
-python -m llava.eval.infer --model checkpoints/chatter --video clip.mp4 \
+python -m llava.eval.infer --model JZHWS/llava-ov-chat-qwen2-omnivqa_chatter --video clip.mp4 \
   --question "Which distortions are visible and when do they occur?"
 ```
 
 For OmniVQA-FG multiple-choice evaluation, pass a JSON array with one object per question. Each object needs a relative `Video_name`, a `Question`, an ordered `Answer` array of option strings and a `Correct_choice` letter. The evaluator prints one prediction per item and the exact letter accuracy at the end.
 
 ```bash
-python -m llava.eval.infer --model checkpoints/chatter \
+python -m llava.eval.infer --model JZHWS/llava-ov-chat-qwen2-omnivqa_chatter \
   --benchmark data/fg/merged_annotations.json --video-root data/fg/Annotation_videos \
   --max-tokens 8
 ```
 
 ## Training
 
-Install training dependencies and supply an initial Omni-VQA checkpoint, video root, annotation file and output directory. The [training script](scripts/finetune.sh) runs one supervised epoch using DeepSpeed ZeRO-3. It defaults to eight GPUs with one video per device and two gradient accumulation steps. Set `GPUS` to change the device count. Full fine-tuning requires substantially more memory than inference.
+Install training dependencies and supply an initial Omni-VQA checkpoint, video root, annotation file and output directory. The [training script](scripts/finetune.sh) runs one supervised epoch using DeepSpeed ZeRO-3. It defaults to eight GPUs with one video per device and two gradient accumulation steps. Set `GPUS` to change the device count. Full fine-tuning requires substantially more memory than inference. The example continues training from the published Chatter checkpoint.
 
 ```bash
 python -m pip install -e '.[train]'
-GPUS=8 bash scripts/finetune.sh checkpoints/base data/videos data/chat.json outputs/chatter
+GPUS=8 bash scripts/finetune.sh JZHWS/llava-ov-chat-qwen2-omnivqa_chatter data/videos data/chat.json outputs/chatter
 ```
 
 Use a JSON array. The historical `image` field holds a video path relative to the video root. Keep both `<image>` markers in order for visual and motion features. A minimal illustrative record follows.
@@ -85,12 +85,12 @@ See [Sections 3 and 4 of the paper](https://arxiv.org/html/2505.22543v1) for the
 
 ## Model zoo
 
-| Checkpoint | Example local directory | Availability |
+| Checkpoint | Hugging Face | Task |
 | --- | --- | --- |
-| Omni-VQA Rater | `checkpoints/rater` | Weights separate |
-| Omni-VQA Chatter | `checkpoints/chatter` | Weights separate |
+| Omni-VQA Rater 7B | Upload pending | Quality scoring |
+| Omni-VQA Chatter 7B | [JZHWS/llava-ov-chat-qwen2-omnivqa_chatter](https://huggingface.co/JZHWS/llava-ov-chat-qwen2-omnivqa_chatter) | Quality question answering |
 
-The paths above are examples. Each directory must include the model configuration, tokenizer and all weight shards, including the vision tower, SlowFast and both projectors. A standard LLaVA-OneVision checkpoint lacks the trained motion branch.
+Pass a repository ID or a local checkpoint directory to `--model`. On first use, the loader downloads four BF16 safetensors shards and the tokenizer. Allow at least 16 GiB of disk space per model. Each checkpoint includes the vision tower, SlowFast and both projectors.
 
 ## Citation
 
